@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ｜リノベ不動産 代官山駅店</title>
+<meta name="description" content="ご希望条件が決まっている方も、これから情報収集を始める方も、お気軽にお問い合わせください。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- ================= Header ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">リノベ不動産 代官山駅店<small>オフィス賃貸・事業用不動産</small></a>
+    <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+    <nav class="global-nav" id="globalNav">
+      <a href="service.html">オフィス賃貸サービス</a>
+      <a href="beginner.html">初めての方へ</a>
+      <a href="profile.html">代表プロフィール</a>
+      <a href="column.html">オフィス移転の考え方</a>
+      <a href="contact.html" class="nav-cta">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO（中央 / 約450px） ================= -->
+<section class="hero hero--center hero--center-short">
+  <div class="container">
+    <div class="hero-copy-inner fade">
+      <h1 class="hero-title">オフィスを探す。<br>その前に、ご相談ください。</h1>
+      <p class="hero-lead">
+        ご希望条件が決まっている方も、<br>
+        これから情報収集を始める方も、<br>
+        お気軽にお問い合わせください。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION01（#F8F8F8 / チェックリスト2列） ================= -->
+<section class="section section--gray">
+  <div class="container">
+    <h2 class="section-title section-title--center fade">このようなご相談をいただいています。</h2>
+    <ul class="check-list fade">
+      <li><span class="check-mark"></span>渋谷エリアで探したい</li>
+      <li><span class="check-mark"></span>家賃100万円前後で検討している</li>
+      <li><span class="check-mark"></span>更新を機に移転したい</li>
+      <li><span class="check-mark"></span>採用を見据えて移転したい</li>
+      <li><span class="check-mark"></span>スタートアップでも相談したい</li>
+      <li><span class="check-mark"></span>まずは相場感を知りたい</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= SECTION02 お問い合わせフォーム（白 / 幅700px） ================= -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title section-title--center fade">お問い合わせフォーム</h2>
+    <form class="contact-form fade" id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="name">お名前<span class="req">（必須）</span></label>
+        <div class="form-field">
+          <input type="text" id="name" name="name" class="form-control" data-required autocomplete="name">
+          <p class="form-error"></p>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="company">会社名<span class="req">（必須）</span></label>
+        <div class="form-field">
+          <input type="text" id="company" name="company" class="form-control" data-required autocomplete="organization">
+          <p class="form-error"></p>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">メールアドレス<span class="req">（必須）</span></label>
+        <div class="form-field">
+          <input type="email" id="email" name="email" class="form-control" data-required autocomplete="email">
+          <p class="form-error"></p>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="tel">電話番号<span class="opt">（任意）</span></label>
+        <div class="form-field">
+          <input type="tel" id="tel" name="tel" class="form-control" autocomplete="tel">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="conditions">ご希望条件<span class="req">（必須）</span></label>
+        <div class="form-field">
+          <textarea id="conditions" name="conditions" class="form-control" data-required placeholder="例）渋谷エリア／100坪前後／家賃100万円前後／来年4月入居希望　など"></textarea>
+          <p class="form-error"></p>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="message">その他・ご相談内容<span class="opt">（任意）</span></label>
+        <div class="form-field">
+          <textarea id="message" name="message" class="form-control"></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn btn--primary">お問い合わせを送信する</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= SECTION03 お問い合わせ後の流れ（#F8F8F8 / 横並び4STEP） ================= -->
+<section class="section section--gray">
+  <div class="container">
+    <h2 class="section-title section-title--center fade">お問い合わせ後の流れ</h2>
+    <div class="steps steps--icon fade">
+      <div class="step">
+        <span class="icon-circle"><img src="assets/icons/icon-mail.svg" alt="" width="44" height="44"></span>
+        <span class="num">STEP 1</span>
+        <h3>お問い合わせ</h3>
+      </div>
+      <div class="step-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+      <div class="step">
+        <span class="icon-circle"><img src="assets/icons/icon-clipboard.svg" alt="" width="44" height="44"></span>
+        <span class="num">STEP 2</span>
+        <h3>ご希望条件の確認</h3>
+      </div>
+      <div class="step-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+      <div class="step">
+        <span class="icon-circle"><img src="assets/icons/icon-building.svg" alt="" width="44" height="44"></span>
+        <span class="num">STEP 3</span>
+        <h3>物件のご提案</h3>
+      </div>
+      <div class="step-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+      <div class="step">
+        <span class="icon-circle"><img src="assets/icons/icon-handshake.svg" alt="" width="44" height="44"></span>
+        <span class="num">STEP 4</span>
+        <h3>ご案内・お申し込み</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION04 最後に（白 / 中央） ================= -->
+<section class="section promise">
+  <div class="container fade">
+    <h2 class="section-title section-title--center">最後に</h2>
+    <p class="promise-copy">
+      「この場所にして良かった。」<br>
+      そう思っていただけるオフィスをご提案できるよう、<br>
+      一件一件、丁寧に対応いたします。
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= Footer ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        リノベ不動産 代官山駅店
+        <small>株式会社クラウドマーケット</small>
+      </div>
+      <nav class="footer-nav">
+        <a href="https://cmkt-fudosan.com" target="_blank" rel="noopener">会社概要</a>
+        <a href="service.html">オフィス賃貸サービス</a>
+        <a href="beginner.html">初めての方へ</a>
+        <a href="column.html">オフィス移転の考え方</a>
+        <a href="profile.html">代表プロフィール</a>
+        <a href="contact.html">お問い合わせ</a>
+      </nav>
+    </div>
+    <p class="copyright">&copy; リノベ不動産 代官山駅店</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

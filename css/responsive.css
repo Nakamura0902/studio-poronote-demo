@@ -1,0 +1,131 @@
+@charset "UTF-8";
+/* ============================================================
+   responsive.css — Tablet(〜1024px) / Mobile(〜768px)
+   ============================================================ */
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  :root {
+    --fs-h1: 40px;
+    --fs-h2: 32px;
+  }
+  .hero--top .hero-split { min-height: 720px; }
+  .hero--sub .hero-split { min-height: 600px; }
+  .global-nav { gap: 18px; }
+  .global-nav a { font-size: 13px; }
+  .split { gap: 40px; }
+  .cta--split .cta-inner { flex-wrap: wrap; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  /* PC専用改行（モックの文中改行を、モバイルでは自然折返しに戻す） */
+  .br-pc { display: none; }
+
+  /* Hero見出しは「その前に、ご相談ください。」(13文字)が1行に収まるサイズへ縮小 */
+  .hero-title { font-size: min(32px, calc(7.6vw - 4px)); }
+
+  :root {
+    --fs-h1: 32px;
+    --fs-h2: 26px;
+    --fs-body: 16px;
+    --section-pad: 80px;
+  }
+
+  /* ナビ → ハンバーガー */
+  .nav-toggle {
+    display: block;
+    width: 48px;
+    height: 48px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 210;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-heading);
+    margin: 6px auto;
+    transition: transform .3s, opacity .3s;
+  }
+  .nav-toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .global-nav {
+    position: fixed;
+    inset: 0;
+    background: var(--color-white);
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s;
+  }
+  .global-nav.is-open { opacity: 1; visibility: visible; }
+  .global-nav a { font-size: 18px; }
+  .header-inner { height: 64px; }
+
+  /* Hero → 縦積み */
+  .hero-split { flex-direction: column; }
+  .hero--top .hero-split,
+  .hero--sub .hero-split { min-height: 0; }
+  .hero-split .hero-copy { flex: none; justify-content: flex-start; }
+  .hero-copy-inner { max-width: none; padding: 56px 24px 40px; }
+  .hero-split .hero-photo img { aspect-ratio: 4 / 3; }
+  .hero--center-tall, .hero--center-short { min-height: 0; }
+  .btn-row .btn { width: 100%; }
+
+  /* 2カラム → 縦積み */
+  .split, .split--reverse { flex-direction: column; gap: 36px; }
+  .split > * { width: 100%; }
+
+  /* カード類 → 1列 */
+  .feature-list { flex-direction: column; gap: 24px; margin-top: 48px; }
+  .card-row { flex-direction: column; }
+  .article-cards { flex-direction: column; }
+  .article-card--h { flex-direction: column; }
+  .article-card--h .thumb { flex: none; aspect-ratio: 16 / 9; }
+
+  /* チェックリスト → 1列 */
+  .check-list { grid-template-columns: 1fr; max-width: 560px; }
+
+  /* STEP → 縦並び */
+  .steps { flex-direction: column; align-items: stretch; gap: 0; }
+  .step { max-width: none; }
+  .step-arrow { width: auto; padding: 6px 0; }
+  .step-arrow svg { transform: rotate(90deg); }
+  .steps--icon { gap: 24px; }
+  .steps--icon .step { display: flex; align-items: center; gap: 20px; text-align: left; }
+  .steps--icon .icon-circle { width: 64px; height: 64px; margin-bottom: 0; }
+  .steps--icon .icon-circle img { width: 30px; height: 30px; }
+  .steps--icon + .step-arrow { display: none; }
+
+  /* CTA */
+  .cta { padding: 72px 0; }
+  .cta--split .cta-inner { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .cta--split .btn { width: 100%; }
+
+  /* 約束 */
+  .promise-copy { font-size: 19px; }
+
+  /* フォーム → 100% */
+  .contact-form { padding: 28px 20px; }
+  .form-group { flex-direction: column; gap: 8px; }
+  .form-group > label { flex: none; padding-top: 0; }
+  .form-field { width: 100%; }
+  .form-submit .btn { min-width: 0; width: 100%; }
+
+  /* フッター */
+  .footer-inner { flex-direction: column; gap: 28px; }
+
+  /* 記事 */
+  .article-header h1 { font-size: 26px; }
+  .article-body { padding-top: 40px; }
+  .article-body h2 { font-size: 21px; }
+}

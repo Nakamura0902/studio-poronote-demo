@@ -1,0 +1,117 @@
+@charset "UTF-8";
+/* ============================================================
+   pages.css — ページ固有スタイル（Hero / 約束 / 記事 / サンクス）
+   ============================================================ */
+
+/* ---------- Hero（左コピー / 右写真・右端まで） ---------- */
+.hero { background: var(--color-bg); }
+.hero-split { display: flex; align-items: stretch; }
+.hero-split .hero-copy {
+  flex: 1 1 55%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.hero-copy-inner {
+  width: 100%;
+  max-width: 688px; /* H1 48px×13文字（その前に、ご相談ください。）が1行で収まる幅 */
+  padding: 64px 40px 64px 24px;
+}
+.hero-split .hero-photo { flex: 1 1 45%; min-width: 0; }
+
+/* 分割Heroの見出しは、コピー欄に1行で収まるよう画面幅に応じて縮小
+   （1280px以上で仕様どおり48px。モックの改行位置を維持するため。
+     モバイルは responsive.css 側のルールを優先） */
+@media (min-width: 769px) {
+  .hero-split .hero-title { font-size: min(48px, calc(4.35vw - 7.5px)); }
+}
+.hero-split .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero--top .hero-split { min-height: 850px; }
+.hero--sub .hero-split { min-height: 700px; }
+
+.hero-title { color: var(--color-navy); margin-bottom: 28px; }
+.hero-lead { margin-bottom: 40px; }
+.hero-lead strong { color: var(--color-heading); }
+
+/* Hero（中央配置） */
+.hero--center { display: flex; align-items: center; text-align: center; }
+.hero--center-tall { min-height: 500px; }
+.hero--center-short { min-height: 450px; }
+.hero--center .hero-copy-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+/* ---------- 私たちの約束 / 最後に（中央・余白大きめ） ---------- */
+.promise { padding: calc(var(--section-pad) + 40px) 0; text-align: center; }
+.promise .section-title { text-align: center; }
+.promise-copy {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-heading);
+  line-height: 2.3;
+}
+
+/* ---------- 記事ページ（簡易テンプレート） ---------- */
+.article-header { padding: 80px 0 0; }
+.article-header .container { max-width: 800px; }
+.article-tag {
+  display: inline-block;
+  color: var(--color-navy);
+  border: 1px solid var(--color-navy);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 12px;
+  margin-bottom: 20px;
+}
+.article-header h1 { font-size: 36px; }
+.article-body { max-width: 800px; margin: 0 auto; padding: 56px 24px 0; }
+.article-body .eyecatch {
+  border-radius: var(--radius-card);
+  margin-bottom: 48px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  width: 100%;
+}
+.article-body h2 {
+  font-size: 26px;
+  margin: 56px 0 24px;
+  padding-left: 16px;
+  border-left: 4px solid var(--color-navy);
+}
+.article-body p { margin-bottom: 1.6em; }
+.article-back { text-align: center; margin: 64px 0 120px; }
+
+/* ---------- サンクスページ ---------- */
+.thanks {
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  background: var(--color-bg);
+}
+.thanks .container { max-width: 720px; }
+.thanks-icon {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 40px;
+  border: 2px solid var(--color-navy);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thanks-icon::after {
+  content: "";
+  width: 22px;
+  height: 38px;
+  border-right: 3px solid var(--color-navy);
+  border-bottom: 3px solid var(--color-navy);
+  transform: rotate(45deg);
+  margin-top: -10px;
+}
+.thanks h1 { font-size: 34px; margin-bottom: 28px; }
+.thanks p { margin-bottom: 48px; }

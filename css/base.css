@@ -1,0 +1,73 @@
+@charset "UTF-8";
+/* ============================================================
+   base.css — リセット / デザイントークン / タイポグラフィ
+   STUDIO移植時は :root の値をそのままスタイル設定へ転記する
+   ============================================================ */
+
+:root {
+  /* カラー（UIモックから実測） */
+  --color-navy:       #00204E;  /* アクセント・ボタン・CTA背景 */
+  --color-navy-dark:  #001737;  /* ボタンhover */
+  --color-navy-pale:  #EEF1F6;  /* アイコン背景の淡ネイビー */
+  --color-heading:    #0A1E42;  /* 見出し（濃紺） */
+  --color-text:       #2C3A50;  /* 本文（濃紺系） */
+  --color-bg:         #FFFFFF;
+  --color-bg-gray:    #F8F8F8;  /* セクション区切り */
+  --color-line:       #E3E6EB;
+  --color-error:      #D64545;  /* フォームエラー・必須 */
+  --color-white:      #FFFFFF;
+
+  /* タイポグラフィ */
+  --font-family: "Noto Sans JP", sans-serif;
+  --fs-h1: 48px;
+  --fs-h2: 36px;
+  --fs-h3: 20px;
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --lh-body: 1.9;
+
+  /* レイアウト */
+  --max-width: 1200px;
+  --section-pad: 120px;
+  --btn-height: 56px;
+  --radius: 8px;
+  --radius-card: 12px;
+}
+
+/* ---------- リセット ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+
+/* ---------- 見出し ---------- */
+h1, h2, h3 { color: var(--color-heading); font-weight: 700; line-height: 1.5; }
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+/* ---------- フェードイン（控えめ・出現時のみ） ---------- */
+.fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.fade.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 940">
+  <rect width="780" height="940" fill="#EBEEF2"/>
+  <rect x="8" y="8" width="764" height="924" fill="none" stroke="#B9C2CE" stroke-width="2" stroke-dasharray="8 6"/>
+  <g transform="translate(390,410)" stroke="#93A0B0" stroke-width="3" fill="none" stroke-linecap="round">
+    <circle cx="0" cy="-24" r="20"/>
+    <path d="M -34 42 C -34 14 34 14 34 42"/>
+  </g>
+  <text x="390" y="534" text-anchor="middle" font-family="'Noto Sans JP',sans-serif" font-size="26" fill="#7C8898">代表写真</text>
+  <text x="390" y="568" text-anchor="middle" font-family="'Noto Sans JP',sans-serif" font-size="17" fill="#93A0B0">後日差し替え</text>
+</svg>

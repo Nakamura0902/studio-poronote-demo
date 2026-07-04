@@ -1,0 +1,335 @@
+@charset "UTF-8";
+/* ============================================================
+   components.css — 共通UIコンポーネント
+   Header/Footer は layout.css、ページ固有は pages.css
+   ============================================================ */
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--btn-height);
+  padding: 0 40px;
+  border-radius: var(--radius);
+  font-size: 17px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color .25s, opacity .25s;
+}
+.btn--primary { background: var(--color-navy); color: var(--color-white); }
+.btn--primary:hover { background: var(--color-navy-dark); }
+.btn--secondary { background: var(--color-white); color: var(--color-navy); border-color: var(--color-navy); }
+.btn--secondary:hover { background: var(--color-navy-pale); }
+.btn--white { background: var(--color-white); color: var(--color-navy); }
+.btn--white:hover { opacity: .85; }
+.btn-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- セクションタイトル ---------- */
+.section-title { margin-bottom: 48px; }
+.section-title--center { text-align: center; }
+.section-lead { margin-bottom: 40px; }
+
+/* ---------- 2カラムセクション ---------- */
+.split { display: flex; align-items: center; gap: 64px; }
+.split > * { flex: 1 1 50%; min-width: 0; }
+.split--reverse { flex-direction: row-reverse; }
+.split-visual img { width: 100%; border-radius: var(--radius); object-fit: cover; }
+
+/* ---------- 特徴3項目（アイコン + タイトル + 説明） ---------- */
+.feature-list { display: flex; gap: 32px; margin-top: 64px; }
+.feature-item {
+  flex: 1;
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.feature-item .icon-circle { margin-bottom: 20px; }
+.feature-item h3 { margin-bottom: 12px; }
+.feature-item p { font-size: var(--fs-small); text-align: left; }
+
+.icon-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-navy-pale);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.icon-circle img { width: 40px; height: 40px; }
+
+/* ---------- 3カードセクション ---------- */
+.card-row { display: flex; gap: 32px; }
+.card {
+  flex: 1;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 40px 28px;
+  text-align: center;
+}
+.section--gray .card { border: none; box-shadow: 0 2px 12px rgba(10, 30, 66, .05); }
+.card .icon { width: 48px; height: 48px; margin: 0 auto 20px; }
+.card h3 { font-size: 18px; }
+.card-note {
+  margin: 40px auto 0;
+  max-width: 760px;
+  text-align: center;
+}
+
+/* ---------- 記事カード（縦型: 一覧ページ） ---------- */
+.article-cards { display: flex; gap: 32px; }
+.article-card {
+  flex: 1;
+  display: block;
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(10, 30, 66, .06);
+  transition: transform .3s;
+}
+a.article-card:hover { transform: scale(1.02); }
+.article-card .thumb { aspect-ratio: 16 / 9; overflow: hidden; }
+.article-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.article-card .body { padding: 28px; }
+.article-card h3 { margin-bottom: 12px; }
+.article-card p { font-size: var(--fs-small); margin-bottom: 16px; }
+.article-card .more {
+  color: var(--color-navy);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  border-bottom: 1px solid var(--color-navy);
+  padding-bottom: 2px;
+}
+
+/* 記事カード（横型: TOP用） */
+.article-card--h { display: flex; }
+.article-card--h .thumb { flex: 0 0 42%; aspect-ratio: auto; }
+.article-card--h .body { flex: 1; display: flex; flex-direction: column; }
+.article-card--h .more { margin-top: auto; align-self: flex-end; }
+
+/* 公開予定リスト（COLUMN） */
+.upcoming-list { display: grid; gap: 16px; }
+.upcoming-list li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  padding: 20px 28px;
+  font-weight: 500;
+  color: var(--color-heading);
+}
+.upcoming-list .icon-circle { width: 48px; height: 48px; }
+.upcoming-list .icon-circle img { width: 26px; height: 26px; }
+.upcoming-list .chev { margin-left: auto; color: var(--color-navy); opacity: .6; }
+
+/* ---------- チェックリスト（2列） ---------- */
+.check-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 48px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 500;
+  color: var(--color-heading);
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--color-line);
+}
+.check-list .check-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  flex-shrink: 0;
+  position: relative;
+}
+.check-list .check-mark::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 5px;
+  width: 6px;
+  height: 11px;
+  border-right: 2.5px solid #fff;
+  border-bottom: 2.5px solid #fff;
+  transform: rotate(45deg);
+}
+
+/* 条件4項目カード（BEGINNER） */
+.cond-card {
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  padding: 16px 32px;
+  box-shadow: 0 2px 12px rgba(10, 30, 66, .05);
+}
+.cond-card li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 700;
+  color: var(--color-heading);
+  padding: 18px 0;
+}
+.cond-card li + li { border-top: 1px dashed var(--color-line); }
+
+/* ---------- STEPフロー ---------- */
+.steps { display: flex; align-items: stretch; justify-content: center; }
+.step {
+  flex: 1;
+  max-width: 200px;
+  background: var(--color-white);
+  border-radius: var(--radius);
+  padding: 28px 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(10, 30, 66, .05);
+}
+.step .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: var(--color-white);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.step h3 { font-size: 16px; }
+.step-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  flex-shrink: 0;
+  color: var(--color-navy);
+}
+.step-arrow svg { width: 22px; height: 22px; }
+
+/* STEPフロー（アイコン円型: CONTACT） */
+.steps--icon .step { background: none; box-shadow: none; padding: 0; }
+.steps--icon .icon-circle { width: 96px; height: 96px; background: var(--color-white); box-shadow: 0 2px 12px rgba(10, 30, 66, .08); margin-bottom: 16px; }
+.steps--icon .icon-circle img { width: 44px; height: 44px; }
+.steps--icon .num { background: none; color: var(--color-navy); width: auto; height: auto; margin-bottom: 4px; display: block; }
+
+/* ---------- Simple Diagram Block（SERVICE フロー図） ---------- */
+.flow-chart { display: grid; max-width: 420px; margin: 0 auto; }
+.flow-chart .flow-item {
+  background: var(--color-white);
+  border: 1px solid var(--color-navy);
+  color: var(--color-heading);
+  font-weight: 700;
+  text-align: center;
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.flow-chart .flow-item--last { background: var(--color-navy); color: var(--color-white); }
+.flow-chart .flow-down { text-align: center; color: var(--color-navy); padding: 6px 0; line-height: 1; }
+.flow-chart .flow-down svg { width: 22px; height: 22px; }
+.flow-note { text-align: center; font-size: var(--fs-small); margin-top: 20px; }
+
+/* ---------- プロフィールブロック ---------- */
+.profile-list {
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  padding: 16px 32px;
+  box-shadow: 0 2px 12px rgba(10, 30, 66, .05);
+}
+.profile-list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 500;
+  color: var(--color-heading);
+  padding: 18px 0;
+}
+.profile-list li + li { border-top: 1px solid var(--color-line); }
+.profile-list .icon-circle { width: 44px; height: 44px; }
+.profile-list .icon-circle img { width: 24px; height: 24px; }
+
+.dash-list { display: grid; gap: 6px; margin: 20px 0; }
+.dash-list li {
+  padding-left: 20px;
+  position: relative;
+  font-weight: 500;
+  color: var(--color-heading);
+}
+.dash-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .9em;
+  width: 10px;
+  height: 2px;
+  background: var(--color-navy);
+}
+
+/* ---------- CTA ---------- */
+.cta { background: var(--color-navy); color: var(--color-white); padding: 88px 0; }
+.cta h2 { color: var(--color-white); }
+.cta .cta-lead { opacity: .92; }
+
+/* split型（左タイトル / 中リード / 右ボタン） */
+.cta--split .cta-inner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+.cta--split h2 { flex: 0 0 auto; font-size: 32px; }
+.cta--split .cta-lead { flex: 1; }
+.cta--split .btn { flex-shrink: 0; }
+
+/* center型 */
+.cta--center .cta-inner { text-align: center; }
+.cta--center h2 { margin-bottom: 20px; }
+.cta--center .cta-lead { margin-bottom: 36px; }
+
+/* ---------- Contact Form ---------- */
+.contact-form {
+  max-width: 700px;
+  margin: 0 auto;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  padding: 48px;
+}
+.form-group { display: flex; align-items: flex-start; gap: 24px; margin-bottom: 28px; }
+.form-group > label {
+  flex: 0 0 200px;
+  font-weight: 700;
+  color: var(--color-heading);
+  font-size: 16px;
+  padding-top: 12px;
+}
+label .req { color: var(--color-error); font-size: 13px; font-weight: 500; margin-left: 6px; }
+label .opt { color: #8A94A2; font-size: 13px; font-weight: 500; margin-left: 6px; }
+.form-field { flex: 1; }
+.form-control {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 16px;
+  background: var(--color-white);
+}
+.form-control:focus { outline: 2px solid var(--color-navy); border-color: var(--color-navy); }
+textarea.form-control { min-height: 140px; resize: vertical; }
+.form-error { color: var(--color-error); font-size: 14px; margin-top: 6px; display: none; }
+.form-group.has-error .form-error { display: block; }
+.form-group.has-error .form-control { border-color: var(--color-error); }
+.form-submit { text-align: center; margin-top: 40px; }
+.form-submit .btn { min-width: 320px; }
